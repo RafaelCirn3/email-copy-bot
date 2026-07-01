@@ -1,0 +1,290 @@
+Desenvolva uma aplicação completa em Python 3.12 para Windows que exporte TODOS os e-mails de uma conta Microsoft Outlook (Novo Outlook, Outlook Web ou Microsoft 365) utilizando exclusivamente a Microsoft Graph API.
+
+A aplicação deverá ser profissional, modular e preparada para caixas de e-mail com centenas de milhares de mensagens.
+
+=========================
+TECNOLOGIAS
+=========================
+
+- Python 3.12
+- Microsoft Graph API
+- MSAL (Microsoft Authentication Library)
+- Requests
+- Pandas
+- OpenPyXL
+- TQDM
+- python-dotenv
+
+=========================
+AUTENTICAÇÃO
+=========================
+
+Utilizar OAuth2 através da biblioteca MSAL.
+
+Não utilizar tokens fixos.
+
+Na primeira execução:
+
+- abrir automaticamente a janela de login Microsoft;
+- solicitar permissão Mail.Read;
+- armazenar o cache de autenticação localmente.
+
+Nas próximas execuções:
+
+- reutilizar o cache;
+- renovar automaticamente o access token.
+
+Criar um arquivo .env contendo:
+
+CLIENT_ID=
+TENANT_ID=
+
+Não utilizar Client Secret.
+
+Trata-se de uma aplicação Desktop utilizando Public Client Authentication.
+
+=========================
+ESTRUTURA
+=========================
+
+Criar o projeto organizado em módulos.
+
+outlook_exporter/
+
+│
+├── app.py
+├── auth.py
+├── graph.py
+├── exporter.py
+├── attachments.py
+├── excel.py
+├── config.py
+├── utils.py
+├── requirements.txt
+├── README.md
+├── .env.example
+│
+├── output/
+│   ├── emails.xlsx
+│   └── anexos/
+
+=========================
+FUNCIONALIDADES
+=========================
+
+A aplicação deverá:
+
+Conectar na Microsoft Graph.
+
+Listar automaticamente todas as caixas de e-mail disponíveis.
+
+Percorrer TODAS as pastas:
+
+- Inbox
+- Sent Items
+- Drafts
+- Deleted Items
+- Archive
+- Junk
+- Pastas criadas pelo usuário
+- Subpastas ilimitadas
+
+Percorrer todas as mensagens utilizando paginação da Graph API.
+
+Seguir automaticamente o @odata.nextLink até terminar.
+
+Não limitar quantidade de mensagens.
+
+=========================
+EXPORTAÇÃO
+=========================
+
+Exportar para Excel (.xlsx)
+
+Uma linha por e-mail.
+
+Colunas:
+
+Nome da conta
+
+Nome da pasta
+
+ID da mensagem
+
+Conversation ID
+
+Assunto
+
+Remetente
+
+Nome do remetente
+
+Destinatários
+
+CC
+
+CCO
+
+Data envio
+
+Data recebimento
+
+Importância
+
+Categorias
+
+Lido (Sim/Não)
+
+Flag
+
+Tem anexos
+
+Quantidade de anexos
+
+Tamanho
+
+Corpo em texto
+
+Corpo HTML
+
+Internet Message ID
+
+WebLink
+
+=========================
+ANEXOS
+=========================
+
+Criar uma pasta output/anexos.
+
+Baixar TODOS os anexos.
+
+Criar uma subpasta para cada e-mail utilizando o ID da mensagem.
+
+Salvar todos os anexos.
+
+Na planilha adicionar:
+
+- quantidade
+- nomes
+- caminho completo
+
+=========================
+FILTROS
+=========================
+
+Adicionar parâmetros configuráveis:
+
+Data inicial
+
+Data final
+
+Exportar somente Inbox
+
+Exportar somente Enviados
+
+Exportar todas as pastas
+
+=========================
+LOG
+=========================
+
+Mostrar progresso utilizando tqdm.
+
+Exibir:
+
+Quantidade total de e-mails.
+
+Quantidade processada.
+
+Quantidade restante.
+
+Tempo estimado.
+
+Gerar arquivo log.txt.
+
+Registrar erros.
+
+Continuar execução mesmo se algum e-mail apresentar erro.
+
+=========================
+PAGINAÇÃO
+=========================
+
+Implementar corretamente a paginação da Microsoft Graph.
+
+Sempre seguir @odata.nextLink.
+
+Nunca perder mensagens.
+
+=========================
+TRATAMENTO DE ERROS
+=========================
+
+Implementar retry automático.
+
+Retry para:
+
+429
+
+500
+
+502
+
+503
+
+504
+
+Utilizar backoff exponencial.
+
+=========================
+DESEMPENHO
+=========================
+
+Consumir a API em lotes.
+
+Evitar consumo excessivo de memória.
+
+Escrever o Excel ao final.
+
+=========================
+README
+=========================
+
+Criar documentação completa contendo:
+
+Como registrar uma aplicação no Azure.
+
+Como obter o Client ID.
+
+Como preencher o .env.
+
+Como instalar dependências.
+
+Como executar.
+
+Como alterar filtros.
+
+Como gerar o Excel.
+
+Como baixar anexos.
+
+=========================
+CÓDIGO
+=========================
+
+Utilizar tipagem.
+
+Docstrings.
+
+Código limpo.
+
+PEP8.
+
+Separação em funções pequenas.
+
+Nenhum valor hardcoded.
+
+Todo caminho configurável.
+
+Projeto pronto para produção.
